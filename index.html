@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ElectroTrack | Smart Energy Monitor</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<section id="loginPage" class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-brand">
+            <span class="brand-icon">⚡</span>
+            <h1>ElectroTrack</h1>
+            <p>Smart Energy Monitoring</p>
+        </div>
+
+        <div class="auth-card">
+
+            <h2>Welcome Back!</h2>
+            <p class="auth-subtitle">
+                Login to monitor your electricity consumption.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="loginPassword"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <p id="loginMessage" class="auth-message"></p>
+
+                <button type="submit" class="auth-button">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <button type="button" id="showSignup">
+                    Sign Up
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SIGNUP PAGE ================= -->
+
+<section id="signupPage" class="auth-page hidden">
+
+    <div class="auth-container">
+
+        <div class="auth-brand">
+            <span class="brand-icon">⚡</span>
+            <h1>ElectroTrack</h1>
+            <p>Smart Energy Monitoring</p>
+        </div>
+
+        <div class="auth-card">
+
+            <h2>Create Account</h2>
+
+            <p class="auth-subtitle">
+                Start tracking your electricity consumption.
+            </p>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                            minlength="6"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="signupPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-target="confirmPassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+                </div>
+
+                <p id="signupMessage" class="auth-message"></p>
+
+                <button type="submit" class="auth-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <button type="button" id="showLogin">
+                    Login
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN DASHBOARD ================= -->
+
+<section id="dashboardPage" class="dashboard-page hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon">⚡</span>
+            <h2>ElectroTrack</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboardSection" class="nav-link active">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="#analyticsSection" class="nav-link">
+                <span>📊</span>
+                Analytics
+            </a>
+
+            <a href="#historySection" class="nav-link">
+                <span>📋</span>
+                Reading History
+            </a>
+
+            <a href="#settingsSection" class="nav-link">
+                <span>⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-user">
+                <span class="user-avatar">👤</span>
+
+                <div class="user-info">
+                    <strong id="sidebarUserName">User</strong>
+                    <span>Energy Consumer</span>
+                </div>
+            </div>
+
+            <button id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div class="header-left">
+
+                <h1 id="welcomeHeading">Energy Dashboard</h1>
+
+                <p>
+                    Monitor and manage your electricity consumption.
+                </p>
+
+            </div>
+
+            <div class="header-right">
+
+                <div class="header-date" id="currentDate">
+                    --
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD SECTION START -->
+
+        <section id="dashboardSection" class="dashboard-section">
+
+            <!-- We will add dashboard cards in Part 2 -->
+                         <!-- SUMMARY CARDS -->
+
+            <section class="cards">
+
+                <div class="card" id="totalCard">
+
+                    <div class="card-top">
+                        <span class="card-icon">⚡</span>
+                        <span class="card-tag">All Records</span>
+                    </div>
+
+                    <h3>Total Consumption</h3>
+                    <h2 id="totalConsumption">0 kWh</h2>
+
+                    <p class="card-info">
+                        Total recorded energy usage
+                    </p>
+
+                </div>
+
+
+                <div class="card" id="todayCard">
+
+                    <div class="card-top">
+                        <span class="card-icon">☀️</span>
+                        <span class="card-tag">Daily</span>
+                    </div>
+
+                    <h3>Today's Usage</h3>
+                    <h2 id="todayUsage">0 kWh</h2>
+
+                    <p class="card-info">
+                        Energy consumed today
+                    </p>
+
+                </div>
+
+
+                <div class="card" id="billCard">
+
+                    <div class="card-top">
+                        <span class="card-icon">₹</span>
+                        <span class="card-tag">Estimated</span>
+                    </div>
+
+                    <h3>Estimated Bill</h3>
+                    <h2 id="estimatedBill">₹0</h2>
+
+                    <p class="card-info">
+                        Current month's estimated cost
+                    </p>
+
+                </div>
+
+
+                <div class="card" id="limitCard">
+
+                    <div class="card-top">
+                        <span class="card-icon">🎯</span>
+                        <span class="card-tag">Monthly</span>
+                    </div>
+
+                    <h3>Monthly Limit</h3>
+                    <h2 id="usageLimit">300 kWh</h2>
+
+                    <p class="card-info">
+                        Your consumption target
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALERT -->
+
+            <div id="alertMessage" class="alert-message hidden"></div>
+
+
+            <!-- MONTHLY PROGRESS -->
+
+            <section class="panel progress-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Monthly Consumption Progress</h2>
+
+                        <p>
+                            Track your usage against your monthly limit.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="progress-details">
+
+                    <span id="progressUsageText">
+                        0 kWh used
+                    </span>
+
+                    <span id="progressPercentage">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div
+                        id="consumptionProgress"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+                <p id="progressRemaining">
+                    0 kWh remaining
+                </p>
+
+            </section>
+
+
+            <!-- CHART -->
+
+            <section class="panel chart-panel" id="analyticsSection">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Weekly Consumption</h2>
+
+                        <p>
+                            Your electricity usage over the last 7 days.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="consumptionChart"></canvas>
+
+                </div>
+
+            </section>
+
+
+            <!-- MONTHLY COMPARISON -->
+
+            <section class="panel comparison-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Monthly Comparison</h2>
+
+                        <p>
+                            Compare this month's usage with the previous month.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="comparison-grid">
+
+                    <div class="comparison-box">
+
+                        <span class="comparison-label">
+                            This Month
+                        </span>
+
+                        <h2 id="thisMonthConsumption">
+                            0 kWh
+                        </h2>
+
+                    </div>
+
+
+                    <div class="comparison-box">
+
+                        <span class="comparison-label">
+                            Last Month
+                        </span>
+
+                        <h2 id="lastMonthConsumption">
+                            0 kWh
+                        </h2>
+
+                    </div>
+
+
+                    <div class="comparison-box">
+
+                        <span class="comparison-label">
+                            Difference
+                        </span>
+
+                        <h2 id="monthlyDifference">
+                            --
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <p id="monthlyComparisonMessage">
+                    Add readings to view your monthly comparison.
+                </p>
+
+            </section>
+
+
+            <!-- HIGHEST CONSUMPTION DAY -->
+
+            <section class="panel peak-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Highest Consumption Day</h2>
+
+                        <p>
+                            Your maximum recorded daily electricity usage.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="peak-content">
+
+                    <span class="peak-icon">🔥</span>
+
+                    <div>
+                        <h2 id="highestUsage">0 kWh</h2>
+
+                        <p id="highestUsageDate">
+                            No records available
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENERGY SAVING TIPS -->
+
+            <section class="panel tips-panel">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Energy Saving Tips</h2>
+
+                        <p>
+                            Simple ways to reduce your electricity consumption.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div id="tipsContainer" class="tips-container">
+
+                    <!-- Tips will be added using JavaScript -->
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+        <!-- DASHBOARD SECTION END -->
+
+
+        <!-- ================= READING HISTORY ================= -->
+
+        <section id="historySection" class="panel history-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Reading History</h2>
+
+                    <p>
+                        Add, view, search and manage your readings.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="exportCSVButton"
+                    class="secondary-button"
+                >
+                    ⬇ Export CSV
+                </button>
+
+            </div>
+
+
+            <!-- ADD READING FORM -->
+
+            <form id="readingForm" class="reading-form">
+
+                <div class="form-group">
+
+                    <label for="readingDate">
+                        Reading Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="readingDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="units">
+                        Units Consumed (kWh)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="units"
+                        placeholder="Enter units"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="primary-button">
+                    + Add Reading
+                </button>
+
+            </form>
+
+
+            <!-- HISTORY SEARCH -->
+
+            <div class="history-controls">
+
+                <div class="form-group">
+
+                    <label for="historySearch">
+                        Search by date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="historySearch"
+                    >
+
+                </div>
+
+                <button
+                    type="button"
+                    id="clearSearchButton"
+                    class="secondary-button"
+                >
+                    Clear Filter
+                </button>
+
+            </div>
+
+
+            <!-- HISTORY TABLE -->
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Units (kWh)</th>
+                            <th>Cost (₹)</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyTable">
+
+                        <!-- Records will be displayed using JavaScript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="historyEmptyMessage" class="empty-message hidden">
+                No readings found.
+            </p>
+
+        </section>
+                <!-- ================= SETTINGS ================= -->
+
+        <section id="settingsSection" class="panel settings-panel">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Settings</h2>
+
+                    <p>
+                        Customize your electricity monitoring dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOM MONTHLY LIMIT -->
+
+            <form id="limitForm" class="settings-form">
+
+                <div class="form-group">
+
+                    <label for="customLimit">
+                        Monthly Consumption Limit (kWh)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="customLimit"
+                        min="1"
+                        step="1"
+                        placeholder="Enter monthly limit"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save Monthly Limit
+                </button>
+
+            </form>
+
+
+            <!-- ELECTRICITY RATE -->
+
+            <div class="setting-item">
+
+                <div class="setting-info">
+
+                    <h3>Electricity Rate</h3>
+
+                    <p>
+                        Estimated calculation rate per unit.
+                    </p>
+
+                </div>
+
+                <span id="electricityRate">
+                    ₹7 / kWh
+                </span>
+
+            </div>
+
+
+            <!-- DARK MODE -->
+
+            <div class="setting-item">
+
+                <div class="setting-info">
+
+                    <h3>Dark Mode</h3>
+
+                    <p>
+                        Change the appearance of your dashboard.
+                    </p>
+
+                </div>
+
+                <label class="toggle-switch">
+
+                    <input
+                        type="checkbox"
+                        id="darkModeToggle"
+                    >
+
+                    <span class="toggle-slider"></span>
+
+                </label>
+
+            </div>
+
+
+            <!-- RESET DATA -->
+
+            <div class="setting-item reset-setting">
+
+                <div class="setting-info">
+
+                    <h3>Reset Reading Data</h3>
+
+                    <p>
+                        Restore demo readings and remove your added readings.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="resetDataButton"
+                    class="danger-button"
+                >
+                    Reset Data
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <p>
+                ⚡ ElectroTrack | Smart Electricity Consumption Monitor
+            </p>
+
+            <p>
+                Built using HTML, CSS and JavaScript
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</section>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
